@@ -1,0 +1,48 @@
+name: "Multi Event Workflow / Pipeline"  #name of the workflow
+
+on:
+  push:
+    branches:
+      - main
+      - test
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:  #manual trigger
+
+  schedule:  #scheduled trigger
+    - cron: '0 10 * * 4,5'  #At 10:00 on Thursday and Friday
+
+jobs:
+  on-push-job:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Push Event"
+        run: echo "This job runs on push to main or test branch"
+
+  on-pull-request-job:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Pull Request Event"
+        run: echo " This job runs on pull request to main branch"
+    
+  on-workflow-dispatch-job:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Workflow Dispatch Event"
+        run: echo "This job runs on manual trigger" 
+  
+  on-schedule-job:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Scheduled Event"
+        run: echo "This job runs on schedule at 10:00 on Thursday and Friday"
+  
+
+
